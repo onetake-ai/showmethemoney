@@ -189,8 +189,8 @@ export default {
                       class="w-32 px-2 py-1 text-right border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"/>
                   </template>
                   <template v-else>
-                    <div>{{ formatCents(balanceOf(j.code)) }}</div>
-                    <div v-if="balanceDate(j.code)" class="text-xs text-gray-400">{{ dateLabel(balanceDate(j.code)) }}</div>
+                    <div class="whitespace-nowrap">{{ formatCents(balanceOf(j.code)) }}</div>
+                    <div v-if="balanceDate(j.code)" class="text-xs text-gray-400 whitespace-nowrap">{{ dateLabel(balanceDate(j.code)) }}</div>
                   </template>
                 </td>
                 <td class="px-4 py-3 text-right tabular-nums">

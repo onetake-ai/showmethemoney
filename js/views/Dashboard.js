@@ -101,7 +101,8 @@ export default {
                 <div class="h-full bg-emerald-500 rounded-full" :style="{ width: progressPct + '%' }"></div>
               </div>
               <p class="text-sm text-gray-600 mt-3">
-                <template v-if="fireWhen && fire.months === 0">You have reached your goal.</template>
+                <template v-if="confidential">The time to go and the expected date are hidden in confidential mode.</template>
+                <template v-else-if="fireWhen && fire.months === 0">You have reached your goal.</template>
                 <template v-else-if="fireWhen">{{ fireWhen.left }} to go: expected in <span class="font-medium text-gray-900">{{ fireWhen.date }}</span>.</template>
                 <template v-else>Not reached within 100 years at this pace. Raise the FFA percentage or your income.</template>
               </p>
@@ -124,7 +125,7 @@ export default {
                   <span class="font-semibold text-gray-900">{{ j.code }}</span>
                   <span class="text-sm text-gray-500 truncate">{{ j.label }}</span>
                 </div>
-                <span class="text-sm text-gray-500 tabular-nums" :title="'Target ' + formatBp(j.target_bp)">{{ formatBp(j.bp) }}</span>
+                <span class="text-sm text-gray-500 tabular-nums whitespace-nowrap flex-shrink-0" :title="'Target ' + formatBp(j.target_bp)">{{ formatBp(j.bp) }}</span>
               </div>
               <div class="text-xl font-bold text-gray-900 mt-2 tabular-nums">{{ formatCents(j.balance) }}</div>
               <div class="text-xs text-gray-400 mt-0.5">{{ j.profile === 'holdco' ? 'Holding company' : 'Personal account' }}</div>
