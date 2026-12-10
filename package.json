@@ -1,0 +1,9 @@
+{
+  "name": "showmethemoney",
+  "private": true,
+  "type": "module",
+  "description": "Only for running the unit tests (node --test). The app itself has no build step and no dependencies.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
