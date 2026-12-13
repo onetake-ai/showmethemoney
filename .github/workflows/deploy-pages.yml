@@ -1,5 +1,5 @@
-# Publishes the static site to GitHub Pages. The custom domain comes from the repository variable APP_DOMAIN
-# (written to CNAME); without it the site is served on the default github.io address.
+# Publishes the static site to GitHub Pages, after the unit tests pass. A custom domain is set in the repository's
+# Settings, Pages (sites deployed by Actions ignore a CNAME file).
 name: Deploy site
 
 on:
@@ -20,7 +20,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout can't fetch from this repository: it uses Git's SHA-256 object format. A plain clone can.
+      - name: Get the code
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -33,14 +35,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout can't fetch from this repository: it uses Git's SHA-256 object format. A plain clone can.
+      - name: Get the code
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
       - name: Build the site folder
-        env:
-          APP_DOMAIN: ${{ vars.APP_DOMAIN }}
         run: |
           mkdir _site
           cp -r index.html tailwind.config.js css js components _site/
-          if [ -n "$APP_DOMAIN" ]; then echo "$APP_DOMAIN" > _site/CNAME; fi
       - uses: actions/upload-pages-artifact@v3
       - id: deployment
         uses: actions/deploy-pages@v4
