@@ -24,4 +24,4 @@ The rules (glide, split, rebalancing, financial independence, LTSS, net worth, e
 
 ## Deploying
 
-`.github/workflows/deploy-pages.yml` publishes the site to GitHub Pages on every push to `main`. Set the repository variable `APP_DOMAIN` (Settings, Secrets and variables, Actions, Variables) to serve it on your own domain, and enable GitHub Pages with "GitHub Actions" as the source.
+`.github/workflows/deploy-pages.yml` publishes the site to GitHub Pages on every push to `main`, once the tests pass. Enable GitHub Pages in the repository's Settings, Pages, with "GitHub Actions" as the source. To use your own domain, point a DNS CNAME record at `onetake-ai.github.io` and enter the domain under Settings, Pages, Custom domain.
